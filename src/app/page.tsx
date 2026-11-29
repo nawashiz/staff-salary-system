@@ -57,11 +57,7 @@ export default async function HomePage() {
                         <Link href="/signup" className="font-semibold text-brand hover:underline">Create an account</Link>
                     </p>
 
-                    <div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-xs text-slate-600">
-                        <p className="font-semibold text-slate-700">Demo accounts</p>
-                        <p className="mt-1">Admin: <span className="font-mono">admin@upbright.lk</span> / <span className="font-mono">Admin@123</span></p>
-                        <p>Staff: <span className="font-mono">nimal@upbright.lk</span> / <span className="font-mono">Staff@123</span></p>
-                    </div>
+        
                 </div>
             </section>
         </main>
