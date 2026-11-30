@@ -1317,10 +1317,6 @@
     text-align: right;
   }
 
-  .font-mono {
-    font-family: var(--font-mono);
-  }
-
   .font-sans {
     font-family: var(--font-sans);
   }

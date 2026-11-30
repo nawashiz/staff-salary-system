@@ -4,15 +4,14 @@ The system lets a company manage departments and staff records, keep the allowan
 
 
 
-## 1. Live links
+## Live links
 
 | Item | Link |
 | --- | --- |
-| Live application |  |
+| Live application | https://staff-salary-system-upbright.vercel.app/ |
 | GitHub repository | https://github.com/nawashiz/staff-salary-system.git |
-| Report (PDF) |  |
 
-## 2. Demo accounts
+## Demo accounts
 
 | Role | Email | Password |
 | --- | --- | --- |
@@ -23,7 +22,7 @@ The system lets a company manage departments and staff records, keep the allowan
 
 
 
-## 3. Technology stack
+## Technology stack
 
 | Layer | Technology |
 | --- | --- |
@@ -32,9 +31,9 @@ The system lets a company manage departments and staff records, keep the allowan
 | Database | MySQL |
 | External API | open.er-api.com (live LKR → USD exchange rate) |
 | Version control | Git + GitHub |
-| Deployment | Vercel (application) + hosted MySQL |
+| Deployment | Vercel |
 
-## 4. Project structure
+## Project structure
 
 staff-salary-system/
 ├── database/
@@ -101,12 +100,12 @@ staff-salary-system/
 
 
 
-## 5. How to run the project locally
+## How to run the project locally
 
 ### Step 1 - install the tools
 
-* Node.js 20 or newer (`node -v`)
-* MySQL 8 or MariaDB 10.5 or newer
+* Node.js  
+* MySQL 
 * Visual Studio Code
 
 ### Step 2 - get the code
@@ -150,13 +149,13 @@ This command reads `database/schema.sql`, creates the seven tables, and inserts
 
 ### Step 6 - start the app
 
-```bash
+
 npm run dev
-```
+
 
 Open <http://localhost:3000> and sign in with `admin@upbright.lk` / `Admin@123`.
 
-## 6. Database design
+## Database design
 
 | Table | Purpose |
 | --- | --- |
@@ -178,7 +177,7 @@ Main relationships:
 
 Full definitions, indexes and foreign keys are in [`database/schema.sql`](database/schema.sql).
 
-## 7. Salary calculation rules
+## Salary calculation rules
 
 The calculation lives in `src/lib/payroll.ts` so every payslip uses the same rules.
 
@@ -193,7 +192,7 @@ Net salary          = Gross salary − Total deductions
 
 Rates are constants at the top of `src/lib/payroll.ts`, so they are easy to change.
 
-## 8. API endpoints
+## API endpoints
 
 | Method | Endpoint | Purpose | Access |
 | --- | --- | --- | --- |
@@ -222,60 +221,25 @@ Rates are constants at the top of `src/lib/payroll.ts`, so they are easy to chan
 | GET | `/api/reports?view=rate` | Live LKR → USD rate | Logged in |
 
 
+## Deployment notes
 
-## 9. Security features
-
-* Passwords are hashed with **scrypt** and a random salt (`scrypt:salt:hash`).
-* Session cookie is signed with HMAC-SHA256, `HttpOnly`, `SameSite=Lax`, and `Secure` in production.
-* Role-based authorisation on every admin endpoint (`403` for staff users).
-* Ownership checks so a staff member cannot open another person's payslip.
-* All SQL uses `execute()` with `?` placeholders — no SQL injection.
-* Input validation on the client **and** on the server.
-* Secrets only in `.env.local` / hosting environment variables (`.env*` is git-ignored).
-* Activity log records logins and important data changes.
-
-## 10. Testing
-
-Manual test cases and their results are in the report.
-
-```bash
-# login with a wrong password → 401
-curl -i -X POST http://localhost:3000/api/auth \
-  -H "Content-Type: application/json" -d '{"email":"admin@upbright.lk","password":"wrong"}'
-
-# call an admin endpoint without a session → 401
-curl -i http://localhost:3000/api/staff
-
-# staff user calling an admin endpoint → 403
-curl -c s.txt -X POST http://localhost:3000/api/auth \
-  -H "Content-Type: application/json" -d '{"email":"nimal@upbright.lk","password":"Staff@123"}'
-curl -b s.txt http://localhost:3000/api/staff
-
-# generate payroll twice → the second call skips every record
-curl -b cookies.txt -X POST http://localhost:3000/api/payroll \
-  -H "Content-Type: application/json" -d '{"month":"2026-11"}'
-```
-
-## 11. Deployment notes
-
-1. Create a MySQL database on a hosted provider (Railway, Aiven, PlanetScale or similar).
+1. Create a MySQL database on a hosted provider.
    Import `database/schema.sql` and run `npm run seed` once with the production details.
 2. Push the repository to GitHub.
 3. On Vercel: **Add New → Project → Import** the repository.
 4. Add the environment variables `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
    and `AUTH_SECRET` in **Project Settings → Environment Variables**.
 5. Deploy. Every push to `main` creates a new deployment.
-6. Allow connections from Vercel in the database firewall / allowed-hosts settings.
 
 
 
-## 12. Screenshots
+## Screenshots
 
 Screenshots of every screen (login, dashboard, staff list, add-staff validation,
 staff detail, departments, payroll, payslip, reports, mobile layouts) are included
 in the submitted PDF report.
 
-## 13. Useful scripts
+## Useful scripts
 
 | Command | What it does |
 | --- | --- |
@@ -286,12 +250,12 @@ in the submitted PDF report.
 | `npm run seed` | Create the database, the tables and the demo data |
 | `npm run db:check` | Test the MySQL connection and print the real error code |
 
-## 14. Author
+## Author
 
 [ Nawashiz ] — HND in Computer Science
 Module: Web Application Development
 
-## 15. References
+## References
 
 1. Next.js Documentation — https://nextjs.org/docs
 2. MySQL Reference Manual — https://dev.mysql.com/doc
